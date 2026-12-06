@@ -548,18 +548,30 @@ function _img(value) {
     }
 }
 
-function _input(prompt, title, value) {
-    var tmp = _input_cancellable(prompt, title, value);
-    return _.isString(tmp) ? tmp : value;
-}
+/* Getting error in new WINEPREFIX now after WINE update X. The error is in:
 
-function _input_cancellable(prompt, title, value) {
-    var p = prompt.replace(/"/g, _q(' + Chr(34) + ')).replace(/\n/g, _q(' + Chr(13) + '));
-    var t = title.replace(/"/g, _q(' + Chr(34) + '));
-    var v = value.replace(/"/g, _q(' + Chr(34) + '));
-    var tmp = vb.Eval('InputBox(' + _q(p) + ', ' + _q(t) + ', ' + _q(v) + ')');
-    return _.isString(tmp) ? tmp.trim() : tmp;
-}
+   new ActiveXObject('ScriptControl');
+
+   That requires the 32-bit msscript.ocx, which is no longer supplied to new
+   64-bit WiNEPREFIXes.
+
+   Looking around, it is only comes up for these functions. So maybe it isn't
+   needed. Other options can be tried if it is, but I don't know how to
+   evaluate them (heh).
+*/
+
+// function _input(prompt, title, value) {
+//     var tmp = _input_cancellable(prompt, title, value);
+//     return _.isString(tmp) ? tmp : value;
+// }
+
+// function _input_cancellable(prompt, title, value) {
+//     var p = prompt.replace(/"/g, _q(' + Chr(34) + ')).replace(/\n/g, _q(' + Chr(13) + '));
+//     var t = title.replace(/"/g, _q(' + Chr(34) + '));
+//     var v = value.replace(/"/g, _q(' + Chr(34) + '));
+//     var tmp = vb.Eval('InputBox(' + _q(p) + ', ' + _q(t) + ', ' + _q(v) + ')');
+//     return _.isString(tmp) ? tmp.trim() : tmp;
+// }
 
 /**
  * @param a
@@ -978,8 +990,11 @@ let app = new ActiveXObject('Shell.Application');
 let WshShell = new ActiveXObject('WScript.Shell');
 let fso = new ActiveXObject('Scripting.FileSystemObject');
 
-var vb = new ActiveXObject('ScriptControl');
-vb.Language = 'VBScript';
+/* Error in new WINEPREFIXes: 32-bit msscript.ocx no longer supplied by WINE.
+   Winetricks versions don't seem to work.
+*/
+// var vb = new ActiveXObject('ScriptControl');
+// vb.Language = 'VBScript';
 
 const DT_LEFT = 0x00000000;
 const DT_CENTER = 0x00000001;
